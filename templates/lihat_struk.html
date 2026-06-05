@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Lihat Struk</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f5f5f5;
+            padding:30px;
+        }
+
+        .box{
+            width:400px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            color:red;
+        }
+
+        p{
+            font-size:18px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>STRUK TRANSAKSI</h2>
+
+    <hr>
+
+    <p><b>ID:</b> {{ data[0] }}</p>
+
+    <p><b>Tanggal:</b> {{ data[1] }}</p>
+
+    <p><b>Total:</b> Rp {{ data[2] }}</p>
+
+</div>
+
+<br><br>
+
+<a href="/home">
+    <button class="btn-back">
+        ← Kembali ke Menu
+    </button>
+</a>
+
+</body>
+</html>

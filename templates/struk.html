@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Struk</title>
+
+    <style>
+
+        body{
+            font-family: monospace;
+            width: 300px;
+            margin: auto;
+            padding: 10px;
+        }
+
+        .center{
+            text-align: center;
+        }
+
+        .logo{
+            width: 80px;
+            margin-bottom: 5px;
+        }
+
+        hr{
+            border: 1px dashed black;
+        }
+
+        .item{
+            margin-bottom: 8px;
+        }
+
+        .row{
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button{
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: black;
+            color: white;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="center">
+
+    <img
+    src="{{ url_for('static', filename='logo.png') }}"
+    class="logo">
+
+    <h2>Warung POS</h2>
+
+    <p>
+        Jalan DI Panjaitan <br>
+        Purwokerto Selatan <br>
+        088 999 777 <br>
+        @warungPOS
+    </p>
+
+    <hr>
+
+</div>
+
+<hr>
+
+{% for item in items %}
+
+<div class="item">
+
+    <b>{{ item.nama }}</b>
+
+    <div class="row">
+
+        <span>
+            {{ item.qty }} x {{ item.harga }}
+        </span>
+
+        <span>
+            {{ item.subtotal }}
+        </span>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+<hr>
+
+<div class="row">
+
+    <b>TOTAL</b>
+
+    <b>
+        Rp {{ total }}
+    </b>
+
+</div>
+
+<div class="row">
+
+    <b>BAYAR</b>
+
+    <b>
+        Rp {{ bayar }}
+    </b>
+
+</div>
+
+<div class="row">
+
+    <b>KEMBALIAN</b>
+
+    <b>
+        Rp {{ kembalian }}
+    </b>
+
+</div>
+
+<hr>
+
+<p>
+
+No Nota : TR{{ total }}<br>
+
+Tanggal : {{ tanggal }}<br><br>
+
+Terima kasih telah berkunjung di WarungPOS<br><br>
+
+Kritik dan saran membangun sangat kami nantikan
+untuk pelayanan yang lebih baik
+
+</p>
+
+<div class="center">
+
+    <img
+    src="{{ url_for('static', filename='qr.png') }}?t={{ range(1, 100000) | random }}"
+    width="120">
+
+</div>
+
+<button onclick="window.print()">
+
+    CETAK STRUK
+
+</button>
+
+</body>
+</html>

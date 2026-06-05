@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login WarungPOS</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#c91f2f;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:350px;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.logo{
+    width:100px;
+    margin-bottom:15px;
+    animation: naikTurun 1s infinite alternate;
+}
+
+@keyframes naikTurun{
+    from{
+        transform: translateY(0px);
+    }
+
+    to{
+        transform: translateY(-20px);
+    }
+}
+
+h1{
+    color:#c91f2f;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    color:gray;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    background:#f1f1f1;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#c91f2f;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+.footer{
+    margin-top:20px;
+    color:gray;
+    font-size:14px;
+}
+
+#link{
+    margin-top:18px;
+}
+
+#link span{
+    display:block;
+    margin:8px 0;
+    color:#444;
+    cursor:pointer;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="/static/logo.png" class="logo">
+
+    <h1>WARUNG POS</h1>
+
+    <p class="subtitle">
+        Solusi Kasir Warung Anda
+    </p>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Masukkan Username"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Masukkan Password"
+            required
+        >
+
+        <button type="submit">
+            LOGIN
+        </button>
+
+        <br>
+
+<a href="https://wa.me/6289519855164?text=Halo%20Admin,%20saya%20lupa%20password%20WarungPOS"
+class="forgot">
+    Lupa Password?
+</a>
+
+    </form>
+
+    <div id="link">
+
+       
+
+    </div>
+<div class="footer">
+    © 2026 WarungPOS
+</div>
+</div>
+
+</body>
+</html>

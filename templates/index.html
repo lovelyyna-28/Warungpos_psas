@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>WARUNG POS</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div class="logo-area">
+
+        <img src="{{ url_for('static',
+        filename='logo.png') }}"
+        class="logo">
+
+        <div>
+            <h1>WARUNG POS</h1>
+            <p>Solusi Kasir Warung Anda</p>
+        </div>
+
+    </div>
+
+    <input
+    type="text"
+    id="searchInput"
+    placeholder="Cari menu..."
+    onkeyup="cariMenu()"
+    class="search">
+
+    <!-- TAMBAH DI SINI -->
+    <div class="top-right">
+
+        <div class="datetime">
+            <span id="tanggal"></span><br>
+            <span id="jam"></span>
+        </div>
+
+        <div class="admin-area">
+            👤 admin
+        </div>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+<!-- KATEGORI -->
+<div class="kategori">
+
+    <button type="button"
+    onclick="filterMenu('all')">
+
+        Semua
+
+    </button>
+
+    <button type="button"
+    onclick="filterMenu('makanan')">
+
+        Makanan
+
+    </button>
+
+    <button type="button"
+    onclick="filterMenu('minuman')">
+
+        Minuman
+
+    </button>
+
+    <button type="button"
+    onclick="filterMenu('snack')">
+
+        Snack
+
+    </button>
+
+</div>
+
+
+
+<!-- MAIN -->
+<form method="POST">
+
+<div class="main-layout">
+
+    <!-- MENU -->
+    <div class="menu-section">
+
+        {% for item in menu %}
+
+        <div class="card menu-item"
+        data-kategori="{{ item.kategori }}">
+
+            <img
+            src="{{ url_for('static',
+            filename='images/' + item.gambar) }}"
+            class="menu-img">
+
+            <h3>{{ item.nama }}</h3>
+
+            <p class="harga">
+                Rp {{ item.harga }}
+            </p>
+
+            <!-- NAMA MENU -->
+            <input
+                type="hidden"
+                name="nama"
+                value="{{ item.nama }}"
+            >
+
+            <!-- HARGA -->
+            <input
+                type="hidden"
+                name="harga"
+                value="{{ item.harga }}"
+                class="harga-data"
+            >
+
+            <!-- QTY -->
+            <input
+                type="number"
+                name="qty"
+                class="qty"
+                value="0"
+                min="0"
+                onkeyup="hitungTotal()"
+                onchange="hitungTotal()"
+            >
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- BOX PEMBAYARAN -->
+    <div class="bayar-box">
+
+        <h2>
+            Total: Rp
+            <span id="total">0</span>
+        </h2>
+
+        <input
+            type="number"
+            id="bayar"
+            name="bayar"
+            placeholder="Uang Bayar"
+            onkeyup="hitungKembalian()"
+        >
+
+        <h3 style="margin-top:15px;">
+
+            Kembalian:
+            Rp <span id="kembalian">0</span>
+
+        </h3>
+
+        <!-- BUTTON STRUK -->
+        <button type="submit">
+            CETAK STRUK
+        </button>
+
+        <br><br>
+
+        <!-- BUTTON QRIS -->
+        <button type="button" onclick="bayarQR()">
+            BAYAR QRIS
+        </button>
+
+        <br><br>
+
+        <div id="qris-container" style="display: none; margin-top: 20px; text-align: center;">
+            <img id="qris" width="220" style="border-radius: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 10px; background: white; margin: auto; display: block;">
+            <br>
+            <a id="midtrans-link" href="#" style="display: inline-block; background: #007bff; color: white; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 14px; transition: 0.3s;" onmouseover="this.style.background='#0056b3'" onmouseout="this.style.background='#007bff'">
+                🔗 Bayar Online (Midtrans)
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- RIWAYAT TRANSAKSI -->
+<div class="riwayat-box">
+
+    <h2>🧾 RIWAYAT TRANSAKSI TERAKHIR</h2>
+
+    <table>
+
+        <tr>
+            <th>No</th>
+            <th>Tanggal</th>
+            <th>Total</th>
+            <th>Aksi</th>
+        </tr>
+
+        {% for item in riwayat %}
+
+        <tr>
+
+            <td>{{ loop.index }}</td>
+
+            <td>
+                {{ item.tanggal }}
+            </td>
+
+            <td>
+                Rp {{ item.total }}
+            </td>
+
+            <td>
+
+                <a
+                href="/lihat_struk/{{ item.id }}"
+                class="btn-lihat">
+
+                    Lihat Struk
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <div class="lihat-semua">
+
+        <a href="/riwayat">
+
+            Lihat Semua Riwayat →
+
+        </a>
+
+    </div>
+
+</div>
+
+
+</form>
+
+<script>
+
+function hitungTotal(){
+
+    let qty =
+    document.getElementsByClassName("qty");
+
+    let harga =
+    document.getElementsByClassName("harga-data");
+
+    let total = 0;
+
+    for(let i=0;i<qty.length;i++){
+
+        total +=
+        qty[i].value * harga[i].value;
+    }
+
+    document.getElementById("total")
+    .innerHTML = total;
+}
+
+function hitungKembalian(){
+
+    let total =
+    parseInt(
+        document.getElementById("total")
+        .innerHTML
+    );
+
+    let bayar =
+    parseInt(
+        document.getElementById("bayar")
+        .value
+    ) || 0;
+
+    let kembali = bayar - total;
+
+    document.getElementById("kembalian")
+    .innerHTML = kembali;
+}
+
+function bayarQR(){
+    let total = parseInt(document.getElementById("total").innerHTML) || 0;
+    if (total <= 0) {
+        alert("Silakan pilih menu terlebih dahulu!");
+        return;
+    }
+    
+    // 1. Generate local mockup QR
+    let qrisImg = document.getElementById("qris");
+    qrisImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent("TOTAL BAYAR Rp " + total);
+    
+    // 2. Set Midtrans link href
+    let midtransLink = document.getElementById("midtrans-link");
+    midtransLink.href = "/bayar-qris/" + total;
+    
+    // 3. Show container
+    document.getElementById("qris-container").style.display = "block";
+}
+
+function cariMenu(){
+
+    let input =
+    document.getElementById("searchInput")
+    .value.toLowerCase();
+
+    let items =
+    document.getElementsByClassName("menu-item");
+
+    for(let i=0;i<items.length;i++){
+
+        let text =
+        items[i].innerText.toLowerCase();
+
+        if(text.includes(input)){
+
+            items[i].style.display="block";
+        }
+
+        else{
+
+            items[i].style.display="none";
+        }
+    }
+}
+
+function filterMenu(kategori){
+
+    let menu =
+    document.getElementsByClassName("menu-item");
+
+    for(let i=0;i<menu.length;i++){
+
+        if(
+            kategori == "all" ||
+            menu[i].dataset.kategori == kategori
+        ){
+
+            menu[i].style.display = "block";
+        }
+
+        else{
+
+            menu[i].style.display = "none";
+        }
+    }
+}
+
+</script>
+<script>
+
+function updateJam(){
+
+    const now = new Date();
+
+    const tanggal =
+    now.toLocaleDateString('id-ID',{
+        day:'numeric',
+        month:'long',
+        year:'numeric'
+    });
+
+    const jam =
+    now.toLocaleTimeString('id-ID');
+
+    document.getElementById("tanggal")
+    .innerHTML = tanggal;
+
+    document.getElementById("jam")
+    .innerHTML = jam;
+}
+
+setInterval(updateJam,1000);
+
+updateJam();
+
+</script>
+
+</body>
+</html>

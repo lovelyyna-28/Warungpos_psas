@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>WARUNG POS</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    background:#d90429;
+
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:Arial;
+}
+
+.container{
+    text-align:center;
+    color:white;
+}
+
+.logo{
+    width:140px;
+    animation:bounce 1.5s infinite;
+}
+
+h1{
+    font-size:50px;
+    margin-top:20px;
+}
+
+p{
+    font-size:20px;
+    margin-top:-10px;
+}
+
+.loader{
+    width:70px;
+    height:70px;
+
+    border:7px solid rgba(255,255,255,0.3);
+    border-top:7px solid white;
+
+    border-radius:50%;
+
+    margin:40px auto;
+
+    animation:spin 1s linear infinite;
+}
+
+.loading{
+    font-size:18px;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes bounce{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+</style>
+
+<script>
+
+setTimeout(function(){
+
+    window.location.href="/login";
+
+},3000);
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="{{ url_for('static', filename='logo.png') }}"
+class="logo">
+
+<h1>WARUNG POS</h1>
+
+<p>Solusi Kasir Warung Anda</p>
+
+<div class="loader"></div>
+
+<div class="loading">
+Memuat aplikasi...
+</div>
+
+</div>
+
+</body>
+</html>
